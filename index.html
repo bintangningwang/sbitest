@@ -11,7 +11,10 @@
 /* Warna diambil dari logo SBI dan ilustrasi parallax */
 @font-face{font-family:Anybody;src:url(assets/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(assets/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;--mint:#f0f9ec;--white:#fffefa;--green:#0c4d2d;--leaf:#1c7a35;--deep:#083a21;--lamp:#ffd68a;--gutter:clamp(18px,4vw,64px)}
+:root{--s:100vh;--l:100vh;--d:100vh;color-scheme:light;--mint:#f0f9ec;--white:#fffefa;--green:#0c4d2d;--leaf:#1c7a35;--deep:#083a21;--lamp:#ffd68a;--gutter:clamp(18px,4vw,64px)}
+/* Tinggi layar ponsel: s = bilah browser tampak, l = bilah tersembunyi, d = keadaan saat ini */
+@supports(height:100svh){:root{--s:100svh;--l:100lvh;--d:100dvh}}
+#probe{position:fixed;top:0;left:0;width:0;height:var(--d);visibility:hidden;pointer-events:none}#probe i{position:absolute;height:var(--s)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--mint);color:var(--green);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -63,7 +66,7 @@ header.night .logo img+img{opacity:1}
 
 <style>
 .walk{height:640vh;position:relative}
-.stage{position:sticky;top:0;--more:0px;height:100vh;height:calc(100lvh + var(--more));overflow:hidden;overflow:clip;background:var(--mint)}
+.stage{position:sticky;top:0;--more:0px;height:100vh;height:calc(var(--l) + var(--more));overflow:hidden;overflow:clip;background:var(--mint)}
 .dark{position:absolute;inset:0;background:var(--green);opacity:0}
 .layer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;max-width:none;width:100vw;height:auto;pointer-events:none;user-select:none}
 #photo{clip-path:circle(0 at 68% 36%)}
@@ -102,7 +105,7 @@ div.layer>img{width:100%;height:auto}
   .intro div{display:block;max-width:none;margin-top:12px}
   .intro p{font-size:16px}
   .intro p+p{margin-top:8px}
-  .outro{width:auto;right:var(--gutter);max-width:560px;top:auto;bottom:calc(var(--more) + 100lvh - 100svh + 6svh);translate:none}
+  .outro{width:auto;right:var(--gutter);max-width:560px;top:auto;bottom:calc(var(--more) + var(--l) - var(--s)*.94);translate:none}
   .outro p{margin:12px 0 18px}
   .outro h2{font-size:clamp(24px,min(8vw,5svh),56px)}
 }
@@ -115,6 +118,7 @@ div.layer>img{width:100%;height:auto}
 </style>
 <main>
 <section class="walk" id="masuk">
+  <div id="probe"><i></i></div>
   <div class="stage" id="stage">
     <div class="dark" id="dark"></div>
     <div class="intro" id="intro">
@@ -243,25 +247,30 @@ const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
 // ramp: 0 sebelum a, 1 setelah b, halus di antaranya
 const ramp=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
-const walk=$('masuk'),stage=$('stage'),bar=$('top-bar'),contact=$('kontak');
+const probe=$('probe'),walk=$('masuk'),stage=$('stage'),bar=$('top-bar'),contact=$('kontak');
 const pics=[...document.querySelectorAll('.pic')];
 // Jarak tiap layer dari kamera. Makin kecil, makin dekat dan makin cepat bergerak.
 const DEPTH={fore:1,mid:1.5,light:2.3,shop:8};
 const DOOR={x:.352,y:.6,w:.165};   // pintu pada foto kedai
 const EYE={x:.335,y:.55};   // titik yang dituju kamera: bukaan bar di balik rak
-let vw,vh,base,room,W,H,K=1,left,top0,tall,p=0,px=0,py=0,mx=0,my=0,q=0,n=0,lit=false,first=true,busy=false;
+let vw,vh,small,floor,room,W,H,K=1,left,top0,tall,p=0,px=0,py=0,mx=0,my=0,q=0,n=0,lit=false,first=true,busy=false;
 
 function measure(){
-  vw=stage.clientWidth;base=stage.clientHeight;vh=base-parseFloat(getComputedStyle(stage).getPropertyValue('--more'));tall=vw<vh*1.1;
+  vw=stage.clientWidth;small=probe.firstElementChild.offsetHeight;vh=stage.clientHeight-parseFloat(getComputedStyle(stage).getPropertyValue('--more'));tall=vw<vh*1.1;
   // Di ponsel, ruangan dibesarkan sampai mengisi sisa layar di bawah teks pembuka
   const it=$('intro'),textEnd=it.offsetTop+it.offsetHeight;
-  W=tall?clamp((base-textEnd-14)/.78*1672/941,vw*1.35,vw*(vw<560?2.5:1.75)):vw*1.06; H=W*941/1672;
+  W=tall?clamp((small-textEnd-14)/.78*1672/941,vw*1.35,vw*(vw<560?2.2:1.75)):vw*1.06; H=W*941/1672;
   left=tall?clamp(vw/2-W*.5,vw-W,0):-vw*.03;
-  top0=tall?base-H*.97:Math.max(vh*.27,vh-H,textEnd+12-H*.21);
+  top0=Math.max(vh*.27,vh-H,textEnd+12-H*.21);
   room=$('outro').offsetTop-84;
   // Layer digambar sebesar resolusi gambarnya lalu diperkecil, supaya tetap tajam saat kamera maju
   K=clamp(3344/(W*(devicePixelRatio||1)),1,2.2);stage.style.setProperty('--k',K);
   for(const l of document.querySelectorAll('.layer'))l.style.width=W*K+'px';
+}
+// Batas bawah layar yang terlihat. Begitu digulir, bilah browser mengecil, jadi lantai ikut turun lebih dulu.
+function bottom(){
+  const now=Math.max(probe.offsetHeight,innerHeight),soon=small+(vh-small)*clamp(scrollY/90);
+  return tall?Math.min(Math.max(now,soon),vh+50):vh;
 }
 function put(el,s,x,y,o){
   el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';
@@ -271,9 +280,10 @@ function draw(){
   // p: seluruh adegan. a: berjalan masuk ruangan. q di atas 1: masuk lewat pintu kedai.
   q=p*1.5;const a=Math.min(q,1);
   const cam=1.3*ramp(a,.02,.72), rise=ramp(a,.05,.5);
+  floor=bottom();const start=tall?floor-H*.97:top0;
   const ms=DEPTH.mid/(DEPTH.mid-Math.min(cam,1.38));
   // Tepi bawah lantai selalu menyentuh dasar layar
-  const top=Math.max(mix(top0,(vh-H)/2,rise),base+20-H*(EYE.y+(1-EYE.y)*ms));
+  const top=Math.max(mix(start,(vh-H)/2,rise),floor+20-H*(EYE.y+(1-EYE.y)*ms));
   const at=d=>{const s=d-cam>.12?d/(d-cam):9,k=(1/d)*(tall?0:1);
     return[s,left+EYE.x*W*(1-s)-px*vw*.024*k,top+EYE.y*H*(1-s)-py*18*k]};
   const f=at(DEPTH.fore),m=at(DEPTH.mid),l=at(DEPTH.light),b=at(DEPTH.shop);
@@ -333,6 +343,7 @@ function tick(){
 function wake(){if(!busy){busy=true;requestAnimationFrame(tick)}}
 addEventListener('scroll',wake,{passive:true});
 addEventListener('resize',()=>{measure();wake()});
+if(self.ResizeObserver)new ResizeObserver(wake).observe(probe);
 if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{if(still.matches)return;mx=e.clientX/vw*2-1;my=e.clientY/vh*2-1;wake()},{passive:true});
 still.addEventListener('change',wake);
 
