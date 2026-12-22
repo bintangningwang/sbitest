@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samasta Boga Indonesia</title>
+<meta name="claude:search" content="Situs satu halaman Samasta Boga Indonesia (SBI Group), grup brand kopi dan makanan. Saat digulir, pengunjung masuk ke kedai bergambar sketsa hijau yang berubah menjadi foto kedai asli. Berisi logo brand, menu, foto area dine in, dan kontak WhatsApp.">
+<meta name="description" content="SBI Group menaungi Duanja, The Soeds, Titik Mula, Meatboss, Boss and Bros Burger, Pikopakopi, Serumpun, dan Nanjaya.">
+<link rel="icon" href="assets/logo-sbi.svg">
+<link rel="preload" as="image" href="assets/midground-empty.webp">
+<style>
+/* Warna diambil dari logo SBI dan ilustrasi parallax */
+@font-face{font-family:Anybody;src:url(assets/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(assets/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--mint:#f0f9ec;--white:#fffefa;--green:#0c4d2d;--leaf:#1c7a35;--deep:#083a21;--lamp:#ffd68a;--gutter:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mint);color:var(--green);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Anybody,"Arial Black",sans-serif;font-weight:800;font-stretch:118%;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,60px)}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1.5px}
+a:focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--green);color:var(--white);font-weight:600;text-decoration:none}
+.btn:hover{background:var(--leaf)}
+.night .btn,.btn.lamp{background:var(--lamp);color:var(--deep)}
+.night .btn:hover,.btn.lamp:hover{background:#ffe5b4}
+.wrap{max-width:1320px;margin:auto;padding-inline:var(--gutter)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- Google Analytics, sama dengan situs lama. Hanya aktif di cssbi.id -->
+<script>
+if(/(^|\.)cssbi\.id$/.test(location.hostname)){
+  const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-JPQ9071SQJ';document.head.append(g);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-JPQ9071SQJ');
+}
+</script>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);padding:14px var(--gutter);transition:color .3s,background-color .3s}
+header .logo{margin-right:auto;position:relative;display:block;width:82px}
+header .logo img{width:82px;height:auto;transition:opacity .3s}
+header .logo img+img{position:absolute;inset:0;opacity:0}
+header nav{display:flex;gap:clamp(16px,2.4vw,36px)}
+header nav a{text-decoration:none;font-weight:500;padding:10px 0}
+header nav a:hover{text-decoration:underline}
+header.solid{background:var(--mint)}
+header.night{color:var(--white)}
+header.night.solid{background:var(--green)}
+header.night .logo img{opacity:0}
+header.night .logo img+img{opacity:1}
+@media(max-width:700px){header nav{display:none}header .logo,header .logo img{width:70px}}
+</style>
+<header id="top-bar">
+  <a class="logo" href="#masuk" aria-label="Samasta Boga Indonesia, ke atas">
+    <img src="assets/logo-sbi.svg" alt="" width="82" height="40"><img src="assets/logo-sbi-light.svg" alt="" width="82" height="40">
+  </a>
+  <nav aria-label="Utama"><a href="#brand">Brand</a><a href="#tempat">Menu &amp; tempat</a><a href="#kontak">Kontak</a></nav>
+  <a class="btn" href="https://api.whatsapp.com/send?phone=6281215026200">WhatsApp</a>
+</header>
+
+<style>
+.walk{height:640vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:var(--mint)}
+.dark{position:absolute;inset:0;background:var(--green);opacity:0}
+.layer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;max-width:none;width:100vw;height:auto;pointer-events:none;user-select:none}
+#photo{clip-path:circle(0 at 68% 36%)}
+#light{opacity:0}
+/* Benda yang bisa disentuh, posisinya dalam persen terhadap gambar layer */
+div.layer{aspect-ratio:1672/941;height:auto}
+div.layer>img{width:100%;height:auto}
+.toy{position:absolute;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.toy::after{content:"";position:absolute;inset:-12%}
+.toy img{width:100%;height:auto;transform-origin:50% 100%}
+.shirt::after{inset:0}
+.shirt img{transform-origin:46% 4%}
+.toy:focus-visible,#switch:focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:8px}
+.hello{position:absolute;left:50%;bottom:112%;translate:-50%;white-space:nowrap;padding:7px 13px;border-radius:8px;background:var(--green);color:var(--white);font:600 15px/1.3 "Instrument Sans",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}
+.hello.on{opacity:1}
+.lit .hello{background:var(--lamp);color:var(--deep)}
+#glow{opacity:0;background:radial-gradient(circle at 66.6% 19.3%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%),radial-gradient(circle at 65.4% 25.6%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%),radial-gradient(circle at 72.5% 24.5%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%),radial-gradient(circle at 73.9% 17.9%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%),radial-gradient(circle at 76.6% 24.5%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%)}
+#switch{left:63.5%;top:8%;width:15%;height:23%}
+#switch::after{inset:0}
+.flood{position:absolute;inset:0;opacity:0;pointer-events:none}
+.intro{position:absolute;z-index:0;left:var(--gutter);top:clamp(84px,11svh,120px);width:min(64vw,980px)}
+.intro h1{font-size:clamp(34px,min(5.1vw,8.4svh),82px)}
+.intro div{display:flex;max-width:54vw;gap:clamp(20px,3vw,48px);margin-top:16px}
+.intro p{flex:0 1 42ch}
+.intro{transition:color .4s}
+.lit .intro{color:var(--white)}
+.outro{position:absolute;left:var(--gutter);top:50%;width:33vw;max-width:460px;color:var(--white);opacity:0;visibility:hidden;translate:0 -50%}
+.outro h2{font-size:clamp(32px,3.7vw,56px)}
+.outro p{margin:20px 0 28px}
+@media(max-aspect-ratio:11/10){
+  .walk{height:600vh}
+  .intro{width:auto;right:var(--gutter);top:88px}
+  .intro h1{font-size:clamp(32px,min(9.4vw,5.6svh),72px);font-stretch:100%}
+  .intro div{display:block;max-width:none;margin-top:12px}
+  .intro p{font-size:16px}
+  .intro p+p{margin-top:8px}
+  .outro{width:auto;right:var(--gutter);max-width:560px;top:auto;bottom:7svh;translate:none}
+  .outro p{margin:14px 0 20px}
+}
+</style>
+<main>
+<section class="walk" id="masuk">
+  <div class="stage" id="stage">
+    <div class="dark" id="dark"></div>
+    <div class="intro" id="intro">
+      <h1>Kami membangun brand yang tulus dan berjiwa.</h1>
+      <div><p>Samasta Boga Indonesia adalah rumah bagi kedai kopi, bakmi, burger, dan steak yang Anda kenal.</p>
+      <p><b>Coba sentuh</b> lampu, kaus, jam, atau boneka beruangnya.</p></div>
+    </div>
+    <!-- Urutan dari paling jauh ke paling dekat -->
+    <img class="layer" id="sketch" src="assets/sketch.webp" width="1672" height="941" alt="Sketsa hijau bar kopi">
+    <div class="layer" id="glow"></div>
+    <img class="layer" id="photo" src="assets/photo.webp" width="1672" height="941" alt="Bar kopi yang sama dalam wujud asli, di balik partisi kayu dan kaca">
+    <img class="layer" id="light" src="assets/light.webp" width="1672" height="941" alt="">
+    <img class="layer" id="floor" src="assets/floor.webp" width="1672" height="941" alt="">
+    <div class="layer" id="mid">
+      <img src="assets/midground-empty.webp" width="1672" height="941" alt="Sketsa rak merchandise dan tempat duduk">
+      <button class="toy shirt" style="left:40.13%;top:59.94%;width:10.41%" aria-label="Goyangkan kaus hijau kiri"><img src="assets/shirt-a.webp" alt=""></button>
+      <button class="toy shirt" style="left:49.40%;top:60.47%;width:11.54%" aria-label="Goyangkan kaus putih"><img src="assets/shirt-b.webp" alt=""></button>
+      <button class="toy shirt" style="left:59.63%;top:61.11%;width:11.48%" aria-label="Goyangkan kaus hijau kanan"><img src="assets/shirt-c.webp" alt=""></button>
+      <button class="toy" id="bear" style="left:53.71%;top:49.10%;width:3.35%" aria-label="Sapa boneka beruang"><img src="assets/bear.webp" alt=""><span class="hello" id="hello" role="status"></span></button>
+      <button class="toy" id="clock" style="left:58.73%;top:51.12%;width:4.07%" aria-label="Bunyikan jam weker"><img src="assets/clock.webp" alt=""></button>
+    </div>
+    <img class="layer" id="fore" src="assets/seat.webp" width="1672" height="941" alt="">
+    <div class="layer" id="lamp"><button class="toy" id="switch" aria-pressed="false" aria-label="Nyalakan lampu kedai"></button></div>
+    <div class="flood" id="flood"></div>
+    <div class="outro" id="outro">
+      <h2>Dari sketsa jadi tempat singgah.</h2>
+      <p>Setiap brand kami mulai dari gagasan sederhana, lalu tumbuh menjadi ruang untuk makan, ngopi, dan bertemu.</p>
+      <a class="btn lamp" href="#brand">Lihat brand kami</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.brands{position:relative;z-index:2;margin-top:-115vh;padding-block:clamp(80px,11vw,160px)}
+.brands h2{max-width:15ch}
+/* Rak: meniru rak merchandise pada ilustrasi */
+.rack{list-style:none;margin:clamp(40px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:4px solid var(--green);border-bottom-width:14px;border-radius:6px;background:var(--white)}
+.rack li{display:flex;align-items:flex-end;justify-content:center;height:clamp(130px,19vw,260px);padding:0 8% clamp(14px,2vw,28px);border-bottom:4px solid var(--green);box-shadow:inset 0 -5px 0 var(--white),inset 0 -8px 0 var(--green)}
+.rack li:nth-last-child(-n+3){border-bottom:0;box-shadow:none}
+.rack li:not(:nth-child(3n)){border-right:4px solid var(--green)}
+.rack img{width:auto;height:auto;max-width:min(100%,250px);max-height:78%}
+.rack b{font:700 clamp(24px,3.4vw,46px)/1 Anybody,sans-serif;padding-bottom:.2em}
+@media(max-width:560px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}.rack li{height:150px;border-bottom:4px solid var(--green)!important;box-shadow:inset 0 -5px 0 var(--white),inset 0 -8px 0 var(--green)!important;border-right:0!important}.rack li:nth-child(odd):not(:last-child){border-right:4px solid var(--green)!important}.rack li:last-child{grid-column:1/-1;height:110px;border-bottom:0!important;box-shadow:none!important}}
+</style>
+<section class="brands wrap" id="brand">
+  <h2>Satu rak, banyak selera.</h2>
+  <ul class="rack">
+    <li><img src="assets/logo-duanja.svg" alt="Duanja" width="225" height="112"></li>
+    <li><img src="assets/logo-the-soeds.svg" alt="The Soeds, Coffee Eats Spaces" width="194" height="112"></li>
+    <li><img src="assets/logo-titik-mula.svg" alt="Titik Mula, Coffee and Eats" width="186" height="87"></li>
+    <li><img src="assets/logo-meatboss.svg" alt="Meatboss, Steak and Smokehouse" width="275" height="137"></li>
+    <li><img src="assets/logo-boss-and-bros.svg" alt="Boss and Bros Burger" width="187" height="112"></li>
+    <li><img src="assets/logo-serumpun.svg" alt="Serumpun, Kedai Makan dan Kopi Saring" width="268" height="68"></li>
+    <li><img src="assets/logo-pikopakopi.svg" alt="Pikopakopi" width="179" height="124"></li>
+    <li><img src="assets/logo-tbk.svg" alt="TBK, Titik Mula Bakmi dan Kopi" width="196" height="150"></li>
+    <li><b>Nanjaya</b></li>
+  </ul>
+</section>
+
+<style>
+.places{background:var(--white);padding-block:clamp(80px,10vw,150px) clamp(110px,14vw,210px)}
+.places h2{max-width:14ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,88px) clamp(20px,4vw,64px);margin-top:clamp(40px,5vw,72px)}
+.pic{overflow:hidden;aspect-ratio:16/10;border:4px solid var(--green);border-radius:6px}
+.pic img{width:100%;height:124%;object-fit:cover;will-change:transform}
+.place h3{font:700 clamp(24px,2.3vw,32px)/1.1 Anybody,sans-serif;font-stretch:110%;margin-top:20px}
+.place div:last-child{display:flex;flex-wrap:wrap;gap:4px 28px}
+.place div a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.place div a:hover{color:var(--leaf)}
+@media(min-width:761px){.place:nth-child(even){margin-top:clamp(50px,8vw,120px)}.place:nth-child(odd):not(:first-child){margin-top:calc(-1*clamp(50px,8vw,120px))}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:44px}}
+</style>
+<section class="places" id="tempat">
+  <div class="wrap">
+    <h2>Pilih meja, intip menunya.</h2>
+    <div class="grid">
+      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-duanja.webp" width="823" height="447" alt="Area outdoor Duanja dengan bangku kayu merah dan tanaman"></div><h3>Duanja</h3><p>Area outdoor bergaya Canggu</p><div><a href="https://cssbi.id/pdfs/menu-odp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-ODP.pdf">Foto area dine in</a></div></article>
+      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-the-soeds.webp" width="823" height="447" alt="Ruang meeting The Soeds dengan meja kayu panjang dan kursi rotan"></div><h3>The Soeds</h3><p>Ruang meeting besar</p><div><a href="https://cssbi.id/pdfs/menu-tsp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-TSP.pdf">Foto area dine in</a></div></article>
+      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-titik-mula.webp" width="823" height="447" alt="Area bar indoor Titik Mula dengan jendela lengkung dan kursi kayu"></div><h3>Titik Mula</h3><p>Area bar indoor</p><div><a href="https://cssbi.id/pdfs/menu-tmp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-TMP.pdf">Foto area dine in</a></div></article>
+      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-meatboss.webp" width="823" height="447" alt="Ruang meeting Meatboss dengan dinding merah dan meja kayu"></div><h3>Meatboss</h3><p>Ruang meeting</p><div><a href="https://cssbi.id/pdfs/menu-mbp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-MBP.pdf">Foto area dine in</a></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{position:relative;overflow:hidden;background:var(--green);color:var(--white);padding-top:clamp(80px,10vw,150px);padding-bottom:max(30vw,190px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(32px,6vw,96px);position:relative;z-index:1}
+.contact h2+p{margin:20px 0 28px;max-width:38ch}
+.asks{list-style:none;margin:0;padding:0}
+.asks a{display:block;padding:20px 0;border-bottom:2px solid #ffffff40;text-decoration:none}
+.asks li:first-child a{padding-top:4px}
+.asks b{display:block;font:700 clamp(21px,2vw,28px)/1.2 Anybody,sans-serif;font-stretch:110%}
+.asks a:hover b{color:var(--lamp)}
+.sofa{position:absolute;left:0;bottom:0;width:100%;max-width:none;height:auto;will-change:transform}
+footer{background:var(--deep);color:var(--white);padding-block:44px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 48px}
+footer img{width:150px;height:auto;margin-right:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.sofa{width:170%;left:-70%}.contact{padding-bottom:62vw}footer img{margin-right:0;flex-basis:auto}footer .wrap{gap:12px 28px}footer img{margin-right:60%}}
+</style>
+<section class="contact" id="kontak">
+  <div class="wrap">
+    <div>
+      <h2>Duduk dulu, kami bantu.</h2>
+      <p>Semua pesan masuk ke admin WhatsApp kami di 0812&#8209;1502&#8209;6200.</p>
+      <a class="btn lamp" href="https://api.whatsapp.com/send?phone=6281215026200">Chat admin</a>
+    </div>
+    <ul class="asks">
+      <li><a href="https://api.whatsapp.com/send?phone=6281215026200&text=Halo%20SBI%2C%20saya%20ingin%20reservasi%20atau%20pesan%20antar."><b>Reservasi dan pesan antar</b>Pesan meja, delivery order, atau tanya apa saja</a></li>
+      <li><a href="https://api.whatsapp.com/send?phone=6281215026200&text=Halo%20SBI%2C%20saya%20ingin%20menyampaikan%20kritik%20dan%20saran."><b>Kritik dan saran</b>Ceritakan pengalaman Anda di tempat kami</a></li>
+      <li><a href="https://api.whatsapp.com/send?phone=6281215026200&text=Halo%20SBI%2C%20saya%20tertarik%20bekerja%20sama."><b>Investor dan supplier</b>Kembangkan usaha bersama SBI Group</a></li>
+      <li><a href="https://api.whatsapp.com/send?phone=6281215026200&text=Halo%20SBI%2C%20saya%20ingin%20bertanya%20info%20lowongan%20kerja."><b>Lowongan kerja</b>Berkarier dan bergabung menjadi SBI Family</a></li>
+    </ul>
+  </div>
+  <img class="sofa" id="sofa" loading="lazy" src="assets/foreground.webp" width="1672" height="941" alt="">
+</section>
+</main>
+<footer><div class="wrap">
+  <img src="assets/logo-sbi-full-light.svg" alt="SBI, Samasta Boga Indonesia" width="275" height="208">
+  <a href="#brand">Brand</a><a href="#tempat">Menu &amp; tempat</a><a href="#kontak">Kontak</a><a href="#masuk">Kembali ke atas</a>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+// ramp: 0 sebelum a, 1 setelah b, halus di antaranya
+const ramp=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
+const walk=$('masuk'),stage=$('stage'),bar=$('top-bar'),contact=$('kontak');
+const pics=[...document.querySelectorAll('.pic')];
+// Jarak tiap layer dari kamera. Makin kecil, makin dekat dan makin cepat bergerak.
+const DEPTH={fore:1,mid:1.5,light:2.3,shop:8};
+const DOOR={x:.352,y:.6,w:.165};   // pintu pada foto kedai
+const EYE={x:.335,y:.55};   // titik yang dituju kamera: bukaan bar di balik rak
+let vw,vh,W,H,left,top0,tall,p=0,px=0,py=0,mx=0,my=0,q=0,n=0,lit=false,first=true,busy=false;
+
+function measure(){
+  vw=stage.clientWidth;vh=stage.clientHeight;tall=vw<vh*1.1;
+  W=tall?Math.max(vw,vh*.98):vw*1.06; H=W*941/1672;
+  left=tall?clamp(vw/2-W*.48,vw-W,0):-vw*.03;
+  top0=tall?vh-H*.97:Math.max(vh*.27,vh-H);
+  for(const l of document.querySelectorAll('.layer'))l.style.width=W+'px';
+}
+function put(el,s,x,y,o){
+  el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';
+  if(o>=.01)el.style.transform=`translate3d(${x}px,${y}px,0) scale(${s})`;
+}
+function draw(){
+  // p: seluruh adegan. a: berjalan masuk ruangan. q di atas 1: masuk lewat pintu kedai.
+  q=p*1.5;const a=Math.min(q,1);
+  const cam=1.3*ramp(a,.02,.72), rise=ramp(a,.05,.5);
+  const ms=DEPTH.mid/(DEPTH.mid-Math.min(cam,1.38));
+  // Tepi bawah lantai selalu menyentuh dasar layar
+  const top=Math.max(mix(top0,(vh-H)/2,rise),vh+20-H*(EYE.y+(1-EYE.y)*ms));
+  const at=d=>{const s=d-cam>.12?d/(d-cam):9,k=(1/d)*(tall?0:1);
+    return[s,left+EYE.x*W*(1-s)-px*vw*.024*k,top+EYE.y*H*(1-s)-py*18*k]};
+  const f=at(DEPTH.fore),m=at(DEPTH.mid),l=at(DEPTH.light),b=at(DEPTH.shop);
+  put($('fore'),...f,1-ramp(f[0],1.7,3.4));
+  // Lantai menempel pada bangku dan rak, tetapi digambar di belakangnya
+  put($('floor'),...m,1-ramp(m[0],1.5,2.6));
+  put($('mid'),...m,1-ramp(m[0],3,4.8));
+
+  // Bar menepi ke kanan (atau ke atas di ponsel) agar teks penutup punya ruang
+  const e=ramp(a,.62,.84), width=tall?Math.min(vw*.94,vh*.62):Math.min(vw*.57,vh*1.12);
+  const s1=width/(.668*W), cx=tall?vw/2:vw-width/2-vw*.035, cy=tall?vh*.36:vh*.53;
+  let s=mix(b[0],s1,e),x=mix(b[1],cx-.4965*W*s1,e),y=mix(b[2],cy-.49*H*s1,e);
+  const go=ramp(q,1.03,1.25);
+  if(go>0){ // titik pintu digeser ke tengah layar sambil diperbesar
+    const dx=x+DOOR.x*W*s,dy=y+DOOR.y*H*s,near=Math.max(.8*vw,.42*vh)/(DOOR.w*W);
+    s=s*Math.pow(near/s,go);
+    const c=ramp(q,1.03,1.16);x=mix(dx,vw/2,c)-DOOR.x*W*s;y=mix(dy,vh/2,c)-DOOR.y*H*s;
+  }
+  // Cahaya lampu memenuhi layar, lalu menjadi latar rak brand
+  const fl=ramp(q,1.13,1.215),day=ramp(q,1.17,1.24);
+  $('flood').style.opacity=fl;$('flood').style.background=`rgb(${mix(255,240,day)},${mix(226,249,day)},${mix(174,236,day)})`;
+  const on=ramp(a,.4,.66);
+  put($('sketch'),s,x,y,1-ramp(a,.6,.7));
+  put($('glow'),s,x,y,n*(1-ramp(a,.4,.5)));
+  put($('lamp'),s,x,y,a<.4?1:0);
+  put($('photo'),s,x,y,on>0?1:0);
+  $('photo').style.clipPath=on<1?`circle(${on*85}% at 68% 36%)`:'none';
+  put($('light'),...l,ramp(a,.2,.42)*(1-ramp(l[0],1.75,2.3)));
+
+  $('dark').style.opacity=Math.max(n,ramp(a,.42,.56));
+  const i=1-ramp(a,.06,.24);
+  $('intro').style.opacity=i;$('intro').style.visibility=i<.01?'hidden':'visible';
+  $('intro').style.transform=`translateY(${-90*(1-i)}px)`;
+  const o=ramp(a,.78,.9)*(1-ramp(q,1.03,1.09));
+  $('outro').style.opacity=o;$('outro').style.visibility=o<.01?'hidden':'visible';
+}
+function target(){
+  const r=walk.getBoundingClientRect(),t=clamp(-r.top/(r.height-vh));
+  return still.matches?(t<.35?0:t<.85?.667:1):t;
+}
+function rest(){
+  const c=contact.getBoundingClientRect();
+  bar.classList.toggle('night',q<1.17?q>.49||(lit&&q<.49):c.top<40);
+  bar.classList.toggle('solid',q>.1&&q<.84||q>1.05);
+  if(still.matches)return;
+  for(const q of pics){const r=q.getBoundingClientRect();
+    if(r.bottom>-100&&r.top<vh+100)q.firstElementChild.style.transform=`translateY(${-19*clamp((vh-r.top)/(vh+r.height))}%)`}
+  if(c.top<vh)$('sofa').style.transform=`translateY(${34*(1-clamp((vh-c.top)/c.height))}%)`;
+}
+function tick(){
+  const t=target(),k=first||still.matches?1:.16;first=false;
+  p+=(t-p)*k;n=still.matches?+lit:n+(lit-n)*.12;if(Math.abs(lit-n)<.004)n=+lit;px+=(mx-px)*.08;py+=(my-py)*.08;
+  if(Math.abs(t-p)<.0004)p=t;
+  draw();rest();
+  if(p!==t||n!==+lit||Math.abs(mx-px)+Math.abs(my-py)>.004)requestAnimationFrame(tick);else busy=false;
+}
+function wake(){if(!busy){busy=true;requestAnimationFrame(tick)}}
+addEventListener('scroll',wake,{passive:true});
+addEventListener('resize',()=>{measure();wake()});
+if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{if(still.matches)return;mx=e.clientX/vw*2-1;my=e.clientY/vh*2-1;wake()},{passive:true});
+still.addEventListener('change',wake);
+
+// Benda yang bisa disentuh
+const swing=(el,f,o)=>{if(!still.matches)el.animate(f.map(t=>({transform:t})),{easing:'ease-in-out',...o})};
+function sway(btn){
+  const im=btn.firstElementChild;if(im.getAnimations().length)return;
+  swing(im,['rotate(0)','rotate(3.2deg)','rotate(-2.6deg)','rotate(1.7deg)','rotate(-.9deg)','rotate(0)'],{duration:1500});
+}
+const shirts=[...document.querySelectorAll('.shirt')];
+for(const b of shirts){b.onclick=()=>sway(b);b.onpointerenter=e=>{if(e.pointerType==='mouse')sway(b)}}
+const words=['Halo, selamat datang!','Mau ngopi atau makan?','Yuk, masuk ke dalam!'];let word=0,quiet;
+$('bear').onclick=()=>{
+  swing($('bear').firstElementChild,['translateY(0) scale(1.08,.9)','translateY(-42%) rotate(-7deg)','translateY(0) scale(1.1,.88)','translateY(-16%) rotate(5deg)','translateY(0)'],{duration:900});
+  $('hello').textContent=words[word++%words.length];$('hello').classList.add('on');
+  clearTimeout(quiet);quiet=setTimeout(()=>$('hello').classList.remove('on'),2600);
+};
+$('clock').onclick=()=>swing($('clock').firstElementChild,['rotate(0)','rotate(-7deg)','rotate(7deg)','rotate(0)'],{duration:130,iterations:8});
+$('switch').onclick=()=>{
+  lit=!lit;stage.classList.toggle('lit',lit);
+  $('switch').setAttribute('aria-pressed',lit);$('switch').setAttribute('aria-label',lit?'Matikan lampu kedai':'Nyalakan lampu kedai');wake();
+};
+setTimeout(()=>shirts.forEach((b,i)=>setTimeout(sway,i*140,b)),1400);   // isyarat bahwa kaus bisa digoyang
+
+measure();tick();
+}
+</script>
+</body>
+</html>
