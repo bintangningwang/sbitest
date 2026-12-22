@@ -7,7 +7,6 @@
 <meta name="claude:search" content="Situs satu halaman Samasta Boga Indonesia (SBI Group), grup brand kopi dan makanan. Saat digulir, pengunjung masuk ke kedai bergambar sketsa hijau yang berubah menjadi foto kedai asli. Berisi logo brand, menu, foto area dine in, dan kontak WhatsApp.">
 <meta name="description" content="SBI Group menaungi Duanja, The Soeds, Titik Mula, Meatboss, Boss and Bros Burger, Pikopakopi, Serumpun, dan Nanjaya.">
 <link rel="icon" href="assets/logo-sbi.svg">
-<link rel="preload" as="image" href="assets/midground-empty.webp">
 <style>
 /* Warna diambil dari logo SBI dan ilustrasi parallax */
 @font-face{font-family:Anybody;src:url(assets/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
@@ -77,17 +76,17 @@ div.layer>img{width:100%;height:auto}
 .toy img{width:100%;height:auto;transform-origin:50% 100%}
 .shirt::after{inset:0}
 .shirt img{transform-origin:46% 4%}
-.toy:focus-visible,#switch:focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:8px}
-.hello{position:absolute;left:50%;bottom:112%;translate:-50%;white-space:nowrap;padding:7px 13px;border-radius:8px;background:var(--green);color:var(--white);font:600 15px/1.3 "Instrument Sans",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}
+.toy:focus-visible,#switch:focus-visible{outline:calc(3px*var(--k)) solid var(--lamp);outline-offset:calc(4px*var(--k));border-radius:calc(8px*var(--k))}
+.hello{position:absolute;left:50%;bottom:112%;translate:-50%;white-space:nowrap;padding:calc(7px*var(--k)) calc(13px*var(--k));border-radius:calc(8px*var(--k));background:var(--green);color:var(--white);font:600 calc(15px*var(--k))/1.3 "Instrument Sans",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}
 .hello.on{opacity:1}
 .lit .hello{background:var(--lamp);color:var(--deep)}
 #glow{opacity:0;background:radial-gradient(circle at 66.6% 19.3%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%),radial-gradient(circle at 65.4% 25.6%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%),radial-gradient(circle at 72.5% 24.5%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%),radial-gradient(circle at 73.9% 17.9%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%),radial-gradient(circle at 76.6% 24.5%,#ffd68aee 0 1.6%,#ffc96a66 3.4%,#ffc96a00 11%)}
 #switch{left:63.5%;top:8%;width:15%;height:23%}
 #switch::after{inset:0}
 .flood{position:absolute;inset:0;opacity:0;pointer-events:none}
-.intro{position:absolute;z-index:0;left:var(--gutter);top:clamp(84px,11svh,120px);width:min(64vw,980px)}
+.intro{position:absolute;z-index:0;left:var(--gutter);top:clamp(84px,11svh,120px);width:max(min(64vw,980px),min(620px,80vw))}
 .intro h1{font-size:clamp(34px,min(5.1vw,8.4svh),82px)}
-.intro div{display:flex;max-width:54vw;gap:clamp(20px,3vw,48px);margin-top:16px}
+.intro div{display:flex;max-width:max(54vw,600px);gap:clamp(20px,3vw,48px);margin-top:16px}
 .intro p{flex:0 1 42ch}
 .intro{transition:color .4s}
 .lit .intro{color:var(--white)}
@@ -115,20 +114,20 @@ div.layer>img{width:100%;height:auto}
       <p><b>Coba sentuh</b> lampu, kaus, jam, atau boneka beruangnya.</p></div>
     </div>
     <!-- Urutan dari paling jauh ke paling dekat -->
-    <img class="layer" id="sketch" src="assets/sketch.webp" width="1672" height="941" alt="Sketsa hijau bar kopi">
+    <img class="layer" id="sketch" src="assets/sketch.webp" srcset="assets/sketch-2000.webp 2000w,assets/sketch.webp 3344w" sizes="(max-aspect-ratio:11/10) 62vh,200vw" width="3344" height="1882" alt="Sketsa hijau bar kopi">
     <div class="layer" id="glow"></div>
-    <img class="layer" id="photo" src="assets/photo.webp" width="1672" height="941" alt="Bar kopi yang sama dalam wujud asli, di balik partisi kayu dan kaca">
-    <img class="layer" id="light" src="assets/light.webp" width="1672" height="941" alt="">
-    <img class="layer" id="floor" src="assets/floor.webp" width="1672" height="941" alt="">
+    <img class="layer" id="photo" src="assets/photo.webp" srcset="assets/photo-2000.webp 2000w,assets/photo.webp 3344w" sizes="(max-aspect-ratio:11/10) 62vh,200vw" width="3344" height="1882" alt="Bar kopi yang sama dalam wujud asli, di balik partisi kayu dan kaca">
+    <img class="layer" id="light" src="assets/light.webp" srcset="assets/light-2000.webp 2000w,assets/light.webp 3344w" sizes="(max-aspect-ratio:11/10) 62vh,200vw" width="3344" height="1882" alt="">
+    <img class="layer" id="floor" src="assets/floor.webp" srcset="assets/floor-2000.webp 2000w,assets/floor.webp 3344w" sizes="(max-aspect-ratio:11/10) 62vh,200vw" width="3344" height="1882" alt="">
     <div class="layer" id="mid">
-      <img src="assets/midground-empty.webp" width="1672" height="941" alt="Sketsa rak merchandise dan tempat duduk">
-      <button class="toy shirt" style="left:40.13%;top:59.94%;width:10.41%" aria-label="Goyangkan kaus hijau kiri"><img src="assets/shirt-a.webp" alt=""></button>
-      <button class="toy shirt" style="left:49.40%;top:60.47%;width:11.54%" aria-label="Goyangkan kaus putih"><img src="assets/shirt-b.webp" alt=""></button>
-      <button class="toy shirt" style="left:59.63%;top:61.11%;width:11.48%" aria-label="Goyangkan kaus hijau kanan"><img src="assets/shirt-c.webp" alt=""></button>
-      <button class="toy" id="bear" style="left:53.71%;top:49.10%;width:3.35%" aria-label="Sapa boneka beruang"><img src="assets/bear.webp" alt=""><span class="hello" id="hello" role="status"></span></button>
-      <button class="toy" id="clock" style="left:58.73%;top:51.12%;width:4.07%" aria-label="Bunyikan jam weker"><img src="assets/clock.webp" alt=""></button>
+      <img src="assets/midground-empty.webp" srcset="assets/midground-empty-2000.webp 2000w,assets/midground-empty.webp 3344w" sizes="(max-aspect-ratio:11/10) 62vh,200vw" width="3344" height="1882" alt="Sketsa rak merchandise dan tempat duduk">
+      <button class="toy shirt" style="left:40.19%;top:60.04%;width:10.26%" aria-label="Goyangkan kaus hijau kiri"><img src="assets/shirt-a.webp" alt=""></button>
+      <button class="toy shirt" style="left:49.43%;top:60.63%;width:11.39%" aria-label="Goyangkan kaus putih"><img src="assets/shirt-b.webp" alt=""></button>
+      <button class="toy shirt" style="left:59.66%;top:61.16%;width:11.30%" aria-label="Goyangkan kaus hijau kanan"><img src="assets/shirt-c.webp" alt=""></button>
+      <button class="toy" id="bear" style="left:53.74%;top:49.31%;width:3.17%" aria-label="Sapa boneka beruang"><img src="assets/bear.webp" alt=""><span class="hello" id="hello" role="status"></span></button>
+      <button class="toy" id="clock" style="left:58.79%;top:51.33%;width:3.89%" aria-label="Bunyikan jam weker"><img src="assets/clock.webp" alt=""></button>
     </div>
-    <img class="layer" id="fore" src="assets/seat.webp" width="1672" height="941" alt="">
+    <img class="layer" id="fore" src="assets/seat.webp" srcset="assets/seat-2000.webp 2000w,assets/seat.webp 3344w" sizes="(max-aspect-ratio:11/10) 62vh,200vw" width="3344" height="1882" alt="">
     <div class="layer" id="lamp"><button class="toy" id="switch" aria-pressed="false" aria-label="Nyalakan lampu kedai"></button></div>
     <div class="flood" id="flood"></div>
     <div class="outro" id="outro">
@@ -183,10 +182,10 @@ div.layer>img{width:100%;height:auto}
   <div class="wrap">
     <h2>Pilih meja, intip menunya.</h2>
     <div class="grid">
-      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-duanja.webp" width="823" height="447" alt="Area outdoor Duanja dengan bangku kayu merah dan tanaman"></div><h3>Duanja</h3><p>Area outdoor bergaya Canggu</p><div><a href="https://cssbi.id/pdfs/menu-odp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-ODP.pdf">Foto area dine in</a></div></article>
-      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-the-soeds.webp" width="823" height="447" alt="Ruang meeting The Soeds dengan meja kayu panjang dan kursi rotan"></div><h3>The Soeds</h3><p>Ruang meeting besar</p><div><a href="https://cssbi.id/pdfs/menu-tsp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-TSP.pdf">Foto area dine in</a></div></article>
-      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-titik-mula.webp" width="823" height="447" alt="Area bar indoor Titik Mula dengan jendela lengkung dan kursi kayu"></div><h3>Titik Mula</h3><p>Area bar indoor</p><div><a href="https://cssbi.id/pdfs/menu-tmp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-TMP.pdf">Foto area dine in</a></div></article>
-      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-meatboss.webp" width="823" height="447" alt="Ruang meeting Meatboss dengan dinding merah dan meja kayu"></div><h3>Meatboss</h3><p>Ruang meeting</p><div><a href="https://cssbi.id/pdfs/menu-mbp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-MBP.pdf">Foto area dine in</a></div></article>
+      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-duanja.webp" width="1646" height="894" alt="Area outdoor Duanja dengan bangku kayu merah dan tanaman"></div><h3>Duanja</h3><p>Area outdoor bergaya Canggu</p><div><a href="https://cssbi.id/pdfs/menu-odp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-ODP.pdf">Foto area dine in</a></div></article>
+      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-the-soeds.webp" width="1646" height="894" alt="Ruang meeting The Soeds dengan meja kayu panjang dan kursi rotan"></div><h3>The Soeds</h3><p>Ruang meeting besar</p><div><a href="https://cssbi.id/pdfs/menu-tsp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-TSP.pdf">Foto area dine in</a></div></article>
+      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-titik-mula.webp" width="1646" height="894" alt="Area bar indoor Titik Mula dengan jendela lengkung dan kursi kayu"></div><h3>Titik Mula</h3><p>Area bar indoor</p><div><a href="https://cssbi.id/pdfs/menu-tmp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-TMP.pdf">Foto area dine in</a></div></article>
+      <article class="place"><div class="pic"><img loading="lazy" src="assets/dinein-meatboss.webp" width="1646" height="894" alt="Ruang meeting Meatboss dengan dinding merah dan meja kayu"></div><h3>Meatboss</h3><p>Ruang meeting</p><div><a href="https://cssbi.id/pdfs/menu-mbp.pdf">Menu dan harga</a><a href="https://cssbi.id/pdfs/DineIn-MBP.pdf">Foto area dine in</a></div></article>
     </div>
   </div>
 </section>
@@ -221,7 +220,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <li><a href="https://api.whatsapp.com/send?phone=6281215026200&text=Halo%20SBI%2C%20saya%20ingin%20bertanya%20info%20lowongan%20kerja."><b>Lowongan kerja</b>Berkarier dan bergabung menjadi SBI Family</a></li>
     </ul>
   </div>
-  <img class="sofa" id="sofa" loading="lazy" src="assets/foreground.webp" width="1672" height="941" alt="">
+  <img class="sofa" id="sofa" loading="lazy" src="assets/foreground.webp" srcset="assets/foreground-2000.webp 2000w,assets/foreground.webp 3344w" sizes="(max-width:800px) 170vw,100vw" width="3344" height="1882" alt="">
 </section>
 </main>
 <footer><div class="wrap">
@@ -241,18 +240,20 @@ const pics=[...document.querySelectorAll('.pic')];
 const DEPTH={fore:1,mid:1.5,light:2.3,shop:8};
 const DOOR={x:.352,y:.6,w:.165};   // pintu pada foto kedai
 const EYE={x:.335,y:.55};   // titik yang dituju kamera: bukaan bar di balik rak
-let vw,vh,W,H,left,top0,tall,p=0,px=0,py=0,mx=0,my=0,q=0,n=0,lit=false,first=true,busy=false;
+let vw,vh,W,H,K=1,left,top0,tall,p=0,px=0,py=0,mx=0,my=0,q=0,n=0,lit=false,first=true,busy=false;
 
 function measure(){
   vw=stage.clientWidth;vh=stage.clientHeight;tall=vw<vh*1.1;
   W=tall?Math.max(vw,vh*.98):vw*1.06; H=W*941/1672;
   left=tall?clamp(vw/2-W*.48,vw-W,0):-vw*.03;
   top0=tall?vh-H*.97:Math.max(vh*.27,vh-H);
-  for(const l of document.querySelectorAll('.layer'))l.style.width=W+'px';
+  // Layer digambar sebesar resolusi gambarnya lalu diperkecil, supaya tetap tajam saat kamera maju
+  K=clamp(3344/(W*(devicePixelRatio||1)),1,2.2);stage.style.setProperty('--k',K);
+  for(const l of document.querySelectorAll('.layer'))l.style.width=W*K+'px';
 }
 function put(el,s,x,y,o){
   el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';
-  if(o>=.01)el.style.transform=`translate3d(${x}px,${y}px,0) scale(${s})`;
+  if(o>=.01)el.style.transform=`translate3d(${x}px,${y}px,0) scale(${s/K})`;
 }
 function draw(){
   // p: seluruh adegan. a: berjalan masuk ruangan. q di atas 1: masuk lewat pintu kedai.
